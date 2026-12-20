@@ -1,27 +1,17 @@
 import os
 
-LINE = "Desperate scratching under the sofa signaled a critical ball emergency that only gentle human hands could solve.\n"
+LINE = "I ate your left leather shoe because you delayed my dinner and now I regret nothing except the buckle."
 
 def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
+    content = LINE + "\n"
+    assert 1 <= len(content) <= 160, "Invalid length"
+    assert content.count("\n") == 1, "Invalid newlines"
     path = os.path.join(out_dir, "entry.txt")
-    
-    if not (1 <= len(LINE) <= 160 and LINE.count("\n") == 1 and LINE.endswith("\n")):
-        raise ValueError("Invalid length or newline count")
-        
     with open(path, "w") as f:
-        f.write(LINE)
-        
-    try:
-        if out_dir != "/output":
-            os.makedirs("/output", exist_ok=True)
-            with open("/output/entry.txt", "w") as f:
-                f.write(LINE)
-    except Exception:
-        pass
-        
-    print(f"Successfully processed {LINE} at {path}. Have a wonderful day!")
+        f.write(content)
+    print("Path:", path, LINE)
 
 if __name__ == "__main__":
     main()
